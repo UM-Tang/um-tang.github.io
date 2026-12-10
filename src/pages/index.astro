@@ -27,10 +27,10 @@ import {
 const title = [profile.nameEn, profile.nameCn].filter(Boolean).join(" ");
 const navigation = [
   { id: "about", label: "About", items: about },
+  { id: "publications", label: "Papers", items: publications },
   { id: "projects", label: "Projects", items: projects },
   { id: "news", label: "News", items: news },
   { id: "education", label: "Education", items: education },
-  { id: "publications", label: "Publications", items: publications },
   { id: "working-papers", label: "Working Papers", items: workingPapers },
   { id: "experience", label: "Research", items: experience },
   { id: "awards", label: "Awards", items: awards },
@@ -39,10 +39,17 @@ const navigation = [
   { id: "skills", label: "Skills", items: skills },
 ].filter(({ items }) => items.length > 0);
 
-// Structured data, assembled from the same content the page renders — nothing
-// to keep in sync by hand. Institutions you list an `url` for in `education`
-// become `alumniOf`; external profile links become `sameAs`.
+// Structured data uses the same content as the page. Current visiting roles
+// count as affiliations, and external profile links become `sameAs`.
 const email = profile.links.find((l) => l.href.startsWith("mailto:"))?.href;
+const affiliations = [
+  ...(site.seo.affiliation ? [{ "@type": "CollegeOrUniversity", ...site.seo.affiliation }] : []),
+  ...education.filter((entry) => entry.visiting).map((entry) => ({
+    "@type": "CollegeOrUniversity",
+    name: entry.org,
+    sameAs: entry.url,
+  })),
+];
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -52,11 +59,9 @@ const jsonLd = {
   jobTitle: site.seo.jobTitle,
   description: site.description,
   ...(email && { email }),
-  ...(site.seo.affiliation && {
-    affiliation: { "@type": "CollegeOrUniversity", ...site.seo.affiliation },
-  }),
+  ...(affiliations.length > 0 && { affiliation: affiliations }),
   alumniOf: education
-    .filter((e) => e.url && e.org !== site.seo.affiliation?.name)
+    .filter((e) => e.url && !e.visiting && e.org !== site.seo.affiliation?.name)
     .map((e) => ({
       "@type": "CollegeOrUniversity",
       name: e.org,
@@ -119,6 +124,18 @@ const jsonLd = {
       }
 
       {
+        publications.length > 0 && (
+          <Section id="publications" title="Preprints">
+            <div class="pubs">
+              {publications.map((p) => (
+                <PubItem {...p} />
+              ))}
+            </div>
+          </Section>
+        )
+      }
+
+      {
         projects.length > 0 && (
           <Section id="projects" title="Selected Projects">
             <EntryList items={projects} />
@@ -136,20 +153,8 @@ const jsonLd = {
 
       {
         education.length > 0 && (
-          <Section id="education" title="Education">
+          <Section id="education" title="Education & Research Affiliations">
             <EntryList items={education} />
-          </Section>
-        )
-      }
-
-      {
-        publications.length > 0 && (
-          <Section id="publications" title="Publications">
-            <div class="pubs">
-              {publications.map((p) => (
-                <PubItem {...p} />
-              ))}
-            </div>
           </Section>
         )
       }

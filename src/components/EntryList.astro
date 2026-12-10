@@ -10,6 +10,7 @@ import { Image } from "astro:assets";
 //   org    institution, project or course name (bold)
 //   desc   one or two sentences on what it is
 //   role   your role, advisor, or anything secondary
+//   advisor advisor credit from site data, with optional links
 //   date   right-hand column; keep the format consistent across sections
 //   logo   imported institutional image
 //   figure imported project illustration, linked through figureHref
@@ -53,16 +54,8 @@ const withLogo = items.some((e) => e.logo);
               saying who supervised it. */}
           {e.desc && <p class="entry-desc">{e.desc}</p>}
           {e.role && <p class="entry-role muted">{e.role}</p>}
-          {e.advisor && <p class="entry-role muted">{e.advisor}</p>}
+          {e.advisor && <p class="entry-role muted" set:html={e.advisor} />}
           {e.status && <p class="entry-status">{e.status}</p>}
-          {e.figure && (
-            <figure class="entry-figure">
-              <a href={e.figureHref} target="_blank" rel="noopener noreferrer" aria-label={`View ${e.org} paper`}>
-                <Image src={e.figure} alt={e.figureAlt} loading="lazy" />
-              </a>
-              <figcaption>{e.figureCaption}</figcaption>
-            </figure>
-          )}
           {e.highlights?.length > 0 && (
             <ul class="entry-highlights">
               {e.highlights.map((point) => <li>{point}</li>)}
@@ -83,6 +76,14 @@ const withLogo = items.some((e) => e.logo);
                 </a>
               ))}
             </div>
+          )}
+          {e.figure && (
+            <figure class="entry-figure">
+              <a href={e.figureHref} target="_blank" rel="noopener noreferrer" aria-label={`View ${e.org} paper`}>
+                <Image src={e.figure} alt={e.figureAlt} loading="lazy" />
+              </a>
+              <figcaption>{e.figureCaption}</figcaption>
+            </figure>
           )}
         </div>
         <span class="entry-date muted-2">{e.date}</span>
