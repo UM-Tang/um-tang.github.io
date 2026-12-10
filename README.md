@@ -7,7 +7,7 @@ English academic homepage for Chao Tang, a Computer Science undergraduate at the
 - `src/data.js`: profile, project summaries, education, leadership, skills, and CV link.
 - `src/site.config.js`: website URL, metadata, language, and theme defaults.
 - `src/pages/index.astro`: section order.
-- `public/Chao_Tang_CV_Sep2026.pdf`: public CV copy with personal phone numbers removed.
+- `public/Chao_Tang_CV_Dec2026.pdf`: current public CV copy with personal phone numbers removed.
 
 The portrait is currently hidden. To add one, place it in `src/assets/`, import it in `src/data.js`, and assign it to `profile.photo`.
 
@@ -34,7 +34,7 @@ In the repository, choose **Settings → Pages → Source: GitHub Actions**. Eve
 
 Intended URL: https://um-tang.github.io/
 
-Only public project links are included. The CARE review status and project results are based on the supplied September 2026 CV; update them in `src/data.js` as the work progresses.
+Project descriptions are based on the December 2026 CV. Update `src/data.js` when the research or CV changes.
 
 ## Attribution
 
